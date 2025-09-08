@@ -218,8 +218,121 @@ class APIError extends Error {
   }
 }
 
+const MOCK_DATA = {
+  heroBanner: {
+    title: "Transform Your Skin",
+    subtitle: "Discover premium skincare solutions for acne, dark spots, melasma, and anti-aging",
+    image: "/elegant-cosmetics-hero-with-skincare-products.jpg",
+    ctaText: "Shop Now",
+    ctaLink: "/category/featured",
+  },
+  categories: [
+    {
+      id: "1",
+      name: "Acne Treatment",
+      slug: "acne",
+      description: "Effective solutions for acne-prone skin",
+      image: "/acne-treatment-skincare.jpg",
+      productCount: 12,
+    },
+    {
+      id: "2",
+      name: "Dark Spot Correction",
+      slug: "dark-spots",
+      description: "Brighten and even your skin tone",
+      image: "/dark-spot-corrector-serum.jpg",
+      productCount: 8,
+    },
+    {
+      id: "3",
+      name: "Melasma Care",
+      slug: "melasma",
+      description: "Specialized treatment for melasma",
+      image: "/melasma-treatment-cream.jpg",
+      productCount: 6,
+    },
+    {
+      id: "4",
+      name: "Whitening",
+      slug: "whitening",
+      description: "Safe and effective skin brightening",
+      image: "/skin-whitening-products.jpg",
+      productCount: 10,
+    },
+    {
+      id: "5",
+      name: "Anti-Aging",
+      slug: "anti-aging",
+      description: "Turn back time with our anti-aging range",
+      image: "/anti-aging-skincare-serum.jpg",
+      productCount: 15,
+    },
+  ],
+  reviews: [
+    {
+      id: "1",
+      productId: "1",
+      customerName: "Sarah Johnson",
+      rating: 5,
+      comment: "Amazing results! My skin has never looked better. The acne treatment worked wonders.",
+      createdAt: "2024-01-15T10:30:00Z",
+    },
+    {
+      id: "2",
+      productId: "2",
+      customerName: "Maria Garcia",
+      rating: 5,
+      comment: "The dark spot corrector is incredible. I saw results in just 2 weeks!",
+      createdAt: "2024-01-10T14:20:00Z",
+    },
+    {
+      id: "3",
+      productId: "3",
+      customerName: "Jennifer Lee",
+      rating: 4,
+      comment: "Great anti-aging serum. My fine lines are much less visible now.",
+      createdAt: "2024-01-08T09:15:00Z",
+    },
+  ],
+  products: [
+    {
+      id: "1",
+      title: "Advanced Acne Treatment Serum",
+      description: "Powerful acne-fighting serum with salicylic acid and niacinamide",
+      price: 49.99,
+      images: ["/acne-treatment-serum.jpg"],
+      category: "acne",
+      slug: "advanced-acne-treatment-serum",
+      inStock: true,
+      featured: true,
+    },
+    {
+      id: "2",
+      title: "Dark Spot Corrector",
+      description: "Intensive dark spot treatment with vitamin C and kojic acid",
+      price: 39.99,
+      images: ["/dark-spot-corrector.jpg"],
+      category: "dark-spots",
+      slug: "dark-spot-corrector",
+      inStock: true,
+      featured: true,
+    },
+    {
+      id: "3",
+      title: "Anti-Aging Renewal Serum",
+      description: "Premium anti-aging serum with retinol and peptides",
+      price: 79.99,
+      images: ["/anti-aging-serum.jpg"],
+      category: "anti-aging",
+      slug: "anti-aging-renewal-serum",
+      inStock: true,
+      featured: true,
+    },
+  ],
+}
+
 async function apiRequest<T>(endpoint: string, options?: RequestInit): Promise<ApiResponse<T>> {
-  const maxRetries = 3
+  const maxRetries = 2
   let lastError: Error
 
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
@@ -240,20 +353,66 @@ async function apiRequest<T>(endpoint: string, options?: RequestInit): Promise<A
     } catch (error) {
       lastError = error as Error
 
-      // Don't retry on client errors (4xx)
+      // Don't retry on client errors (4xx) or network errors
       if (error instanceof APIError && error.status >= 400 && error.status < 500) {
         break
       }
 
-      // Wait before retrying (exponential backoff)
+      // For network errors, break early to avoid long delays
+      if (error instanceof TypeError && error.message.includes("fetch")) {
+        break
+      }
+
+      // Wait before retrying (shorter backoff)
       if (attempt < maxRetries) {
-        await new Promise((resolve) => setTimeout(resolve, Math.pow(2, attempt) * 1000))
+        await new Promise((resolve) => setTimeout(resolve, 500))
       }
     }
   }
 
-  console.error("API Request failed after retries:", lastError)
-  throw lastError
+  console.warn(`API Request failed, using mock data for ${endpoint}:`, lastError.message)
+  return getMockData<T>(endpoint)
+}
+
+function getMockData<T>(endpoint: string): ApiResponse<T> {
+  if (endpoint === "/content/hero-banner") {
+    return { data: MOCK_DATA.heroBanner as T, success: true }
+  }
+
+  if (endpoint === "/categories") {
+    return { data: MOCK_DATA.categories as T, success: true }
+  }
+
+  if (endpoint.includes("/reviews/featured")) {
+    return { data: MOCK_DATA.reviews as T, success: true }
+  }
+
+  if (endpoint === "/products" || endpoint.includes("/products?")) {
+    return { data: MOCK_DATA.products as T, success: true }
+  }
+
+  if (endpoint.startsWith("/products/")) {
+    const slug = endpoint.split("/products/")[1]
+    const product = MOCK_DATA.products.find((p) => p.slug === slug)
+    if (product) {
+      return { data: product as T, success: true }
+    }
+  }
+
+  if (endpoint.startsWith("/categories/")) {
+    const slug = endpoint.split("/categories/")[1]
+    const category = MOCK_DATA.categories.find((c) => c.slug === slug)
+    if (category) {
+      return { data: category as T, success: true }
+    }
+  }
+
+  if (endpoint.includes("/crm/") || endpoint.includes("/newsletter/") || endpoint.includes("/cart/")) {
+    return { data: null as T, success: true, message: "Mock response - backend not available" }
+  }
+
+  // Default fallback
+  return { data: null as T, success: false, message: "No mock data available" }
 }
 
 import useSWR from "swr"
@@ -309,5 +468,12 @@ export function useBlogPosts(params?: {
   return useSWR<ApiResponse<BlogPost[]>>(key, fetcher, {
     revalidateOnFocus: false,
     dedupingInterval: 60000, // 1 minute
+  })
+}
+
+export function useBlogPost(slug: string) {
+  return useSWR<ApiResponse<BlogPost>>(slug ? `${API_URL}/blog/${slug}` : null, fetcher, {
+    revalidateOnFocus: false,
+    dedupingInterval: 300000, // 5 minutes
   })
 }

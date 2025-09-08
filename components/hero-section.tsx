@@ -23,15 +23,7 @@ export function HeroSection() {
         const response = await getHeroBanner()
         setBanner(response.data)
       } catch (error) {
-        console.error("Failed to fetch hero banner:", error)
-        // Fallback content
-        setBanner({
-          title: "Transform Your Skin",
-          subtitle: "Discover premium skincare solutions for acne, dark spots, melasma, and anti-aging",
-          image: "/elegant-cosmetics-hero-with-skincare-products.jpg",
-          ctaText: "Shop Now",
-          ctaLink: "/products",
-        })
+        console.warn("Using fallback hero content")
       } finally {
         setLoading(false)
       }
@@ -41,10 +33,32 @@ export function HeroSection() {
   }, [])
 
   if (loading) {
-    return <div className="h-96 bg-muted animate-pulse" />
+    return (
+      <section className="relative overflow-hidden bg-gradient-to-br from-muted via-background to-muted/50">
+        <div className="container mx-auto px-4 py-16 lg:py-24">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <div className="h-16 bg-muted animate-pulse rounded-lg" />
+              <div className="h-6 bg-muted animate-pulse rounded w-3/4" />
+              <div className="flex gap-4">
+                <div className="h-12 w-32 bg-muted animate-pulse rounded-xl" />
+                <div className="h-12 w-32 bg-muted animate-pulse rounded-xl" />
+              </div>
+            </div>
+            <div className="h-96 lg:h-[500px] bg-muted animate-pulse rounded-2xl" />
+          </div>
+        </div>
+      </section>
+    )
   }
 
-  if (!banner) return null
+  const displayBanner = banner || {
+    title: "Transform Your Skin",
+    subtitle: "Discover premium skincare solutions for acne, dark spots, melasma, and anti-aging",
+    image: "/elegant-cosmetics-hero-with-skincare-products.jpg",
+    ctaText: "Shop Now",
+    ctaLink: "/category/featured",
+  }
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-muted via-background to-muted/50">
@@ -58,16 +72,18 @@ export function HeroSection() {
             className="space-y-6"
           >
             <h1 className="font-serif font-bold text-4xl lg:text-6xl text-foreground leading-tight text-balance">
-              {banner.title}
+              {displayBanner.title}
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed text-pretty max-w-lg">{banner.subtitle}</p>
+            <p className="text-lg text-muted-foreground leading-relaxed text-pretty max-w-lg">
+              {displayBanner.subtitle}
+            </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button
                 size="lg"
                 className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3 rounded-xl"
                 asChild
               >
-                <a href={banner.ctaLink}>{banner.ctaText}</a>
+                <a href={displayBanner.ctaLink}>{displayBanner.ctaText}</a>
               </Button>
               <Button
                 variant="outline"
@@ -89,7 +105,7 @@ export function HeroSection() {
           >
             <div className="relative rounded-2xl overflow-hidden shadow-2xl">
               <img
-                src={banner.image || "/placeholder.svg"}
+                src={displayBanner.image || "/placeholder.svg"}
                 alt="Premium Skincare Products"
                 className="w-full h-96 lg:h-[500px] object-cover"
               />
