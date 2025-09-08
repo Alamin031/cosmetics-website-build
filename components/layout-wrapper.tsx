@@ -25,9 +25,10 @@ export function LayoutWrapper({ children }: LayoutWrapperProps) {
 
         <Footer />
 
-        <WhatsAppFloat />
-        <Toaster />
-        <CartDrawer />
+  <WhatsAppFloat />
+  {/* Temporarily disabled Toaster while debugging invalid hook call */}
+  {/* <Toaster /> */}
+  <CartDrawer />
       </div>
     </ErrorBoundary>
   )
