@@ -3,7 +3,7 @@ import { HeroSection } from "@/components/hero-section"
 import { FeaturedCategories } from "@/components/featured-categories"
 import { CustomerReviews } from "@/components/customer-reviews"
 import { SEOHead } from "@/components/seo-head"
-import { HomeCategorySections } from "@/components/home-category-sections"
+import HomeCategorySections from "@/components/home-category-sections"
 
 export default function HomePage() {
   return (
