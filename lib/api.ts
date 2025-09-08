@@ -415,7 +415,7 @@ function getMockData<T>(endpoint: string): ApiResponse<T> {
   return { data: null as T, success: false, message: "No mock data available" }
 }
 
-import useSWR from "swr"
+import { useSWR } from "swr"
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json())
 
