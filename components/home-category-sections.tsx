@@ -1,11 +1,7 @@
 import Link from "next/link"
-import dynamic from "next/dynamic"
+import Link from "next/link"
 import { getCategories, getProducts } from "@/lib/api"
-
-const ProductGrid = dynamic(() => import("@/components/product-grid").then((m) => m.ProductGrid), {
-  ssr: false,
-  loading: () => <div className="h-48 bg-muted animate-pulse rounded-lg" />,
-})
+import ProductGridClient from "@/components/product-grid-client"
 
 export default async function HomeCategorySections() {
   const categoriesResponse = await getCategories()
@@ -37,9 +33,8 @@ export default async function HomeCategorySections() {
                 </Link>
               </div>
 
-              {/* ProductGrid is a client component; load it dynamically on the client to avoid hook errors during SSR */}
-              {/* @ts-expect-error Server/Client boundary - ProductGrid is loaded client-side */}
-              <ProductGrid products={products} />
+              {/* Render client wrapper which will mount ProductGrid on the client */}
+              <ProductGridClient products={products} />
             </div>
           )
         })}
