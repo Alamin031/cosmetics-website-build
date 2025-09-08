@@ -1,3 +1,5 @@
+"use client"
+
 import { NextSeo, ProductJsonLd, ArticleJsonLd, BreadcrumbJsonLd, OrganizationJsonLd } from "next-seo"
 
 interface SEOHeadProps {
@@ -52,7 +54,7 @@ export function SEOHead({
         twitter={{
           cardType: "summary_large_image",
           site: "@orbit25cosmetics",
-          creator: "@orbit25cosmetics",
+          handle: "@orbit25cosmetics",
         }}
         additionalMetaTags={[
           {

@@ -1,4 +1,5 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api"
+// If NEXT_PUBLIC_API_URL is not provided, skip network calls and use mock data
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").trim()
 
 // Generic API response type
 export interface ApiResponse<T = any> {
@@ -332,6 +333,10 @@ const MOCK_DATA = {
 }
 
 async function apiRequest<T>(endpoint: string, options?: RequestInit): Promise<ApiResponse<T>> {
+  // No API base configured – return mock data immediately in dev
+  if (!API_URL) {
+    return getMockData<T>(endpoint)
+  }
   const maxRetries = 2
   let lastError: Error | null = null
 
@@ -418,65 +423,5 @@ function getMockData<T>(endpoint: string): ApiResponse<T> {
   return { data: null as T, success: false, message: "No mock data available" }
 }
 
-import useSWR from "swr"
-
-const fetcher = (url: string) => fetch(url).then((res) => res.json())
-
-export function useProducts(params?: {
-  category?: string
-  featured?: boolean
-  limit?: number
-  page?: number
-}) {
-  const searchParams = new URLSearchParams()
-  if (params?.category) searchParams.set("category", params.category)
-  if (params?.featured) searchParams.set("featured", "true")
-  if (params?.limit) searchParams.set("limit", params.limit.toString())
-  if (params?.page) searchParams.set("page", params.page.toString())
-
-  const query = searchParams.toString()
-  const key = `${API_URL}/products${query ? `?${query}` : ""}`
-
-  return useSWR<ApiResponse<Product[]>>(key, fetcher, {
-    revalidateOnFocus: false,
-    dedupingInterval: 60000, // 1 minute
-  })
-}
-
-export function useProduct(slug: string) {
-  return useSWR<ApiResponse<Product>>(slug ? `${API_URL}/products/${slug}` : null, fetcher, {
-    revalidateOnFocus: false,
-    dedupingInterval: 300000, // 5 minutes
-  })
-}
-
-export function useCategories() {
-  return useSWR<ApiResponse<Category[]>>(`${API_URL}/categories`, fetcher, {
-    revalidateOnFocus: false,
-    dedupingInterval: 300000, // 5 minutes
-  })
-}
-
-export function useBlogPosts(params?: {
-  limit?: number
-  page?: number
-}) {
-  const searchParams = new URLSearchParams()
-  if (params?.limit) searchParams.set("limit", params.limit.toString())
-  if (params?.page) searchParams.set("page", params.page.toString())
-
-  const query = searchParams.toString()
-  const key = `${API_URL}/blog${query ? `?${query}` : ""}`
-
-  return useSWR<ApiResponse<BlogPost[]>>(key, fetcher, {
-    revalidateOnFocus: false,
-    dedupingInterval: 60000, // 1 minute
-  })
-}
-
-export function useBlogPost(slug: string) {
-  return useSWR<ApiResponse<BlogPost>>(slug ? `${API_URL}/blog/${slug}` : null, fetcher, {
-    revalidateOnFocus: false,
-    dedupingInterval: 300000, // 5 minutes
-  })
-}
+// Client-only SWR hooks were removed from this module to avoid importing React hooks on the server.
+// If needed, reintroduce hooks in a separate "use client" file (e.g., lib/swr-hooks.ts) and import them only from client components.

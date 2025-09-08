@@ -1,7 +1,5 @@
 "use client"
 
-"use client"
-
 import { ProductGrid } from "@/components/product-grid"
 import type { Product } from "@/lib/api"
 
