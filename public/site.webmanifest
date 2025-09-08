@@ -1,0 +1,24 @@
+{
+  "name": "Orbit25 Cosmetics - Premium Skincare Solutions",
+  "short_name": "Orbit25",
+  "description": "Premium skincare solutions for acne, dark spots, melasma, whitening, and anti-aging",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#F5B2D6",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["beauty", "health", "lifestyle", "shopping"],
+  "lang": "en-US",
+  "orientation": "portrait-primary"
+}
