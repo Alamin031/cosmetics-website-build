@@ -333,7 +333,7 @@ const MOCK_DATA = {
 
 async function apiRequest<T>(endpoint: string, options?: RequestInit): Promise<ApiResponse<T>> {
   const maxRetries = 2
-  let lastError: Error
+  let lastError: Error | null = null
 
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
@@ -370,7 +370,10 @@ async function apiRequest<T>(endpoint: string, options?: RequestInit): Promise<A
     }
   }
 
-  console.warn(`API Request failed, using mock data for ${endpoint}:`, lastError.message)
+  console.warn(
+    `API Request failed, using mock data for ${endpoint}:`,
+    lastError ? lastError.message : "unknown error"
+  )
   return getMockData<T>(endpoint)
 }
 
@@ -415,7 +418,7 @@ function getMockData<T>(endpoint: string): ApiResponse<T> {
   return { data: null as T, success: false, message: "No mock data available" }
 }
 
-import { useSWR } from "swr"
+import useSWR from "swr"
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json())
 
