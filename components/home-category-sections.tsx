@@ -1,5 +1,4 @@
 import Link from "next/link"
-import Link from "next/link"
 import { getCategories, getProducts } from "@/lib/api"
 import ProductGridClient from "@/components/product-grid-client"
 
