@@ -6,6 +6,8 @@ import { motion } from "framer-motion"
 import { ShoppingCart, Heart, Star } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import type { Product } from "@/lib/api"
+import { useCartStore } from "@/lib/stores/cart-store"
+import { useToast } from "@/hooks/use-toast"
 
 interface ProductCardProps {
   product: Product
@@ -13,6 +15,16 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const [isLiked, setIsLiked] = useState(false)
+  const { addItem } = useCartStore()
+  const { toast } = useToast()
+
+  const handleAddToCart = () => {
+    addItem(product.id, product.price, 1)
+    toast({
+      title: "Added to cart",
+      description: `${product.title} has been added to your cart.`,
+    })
+  }
 
   return (
     <motion.div
@@ -84,6 +96,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <Button
             size="sm"
             disabled={!product.inStock}
+            onClick={handleAddToCart}
             className="bg-primary hover:bg-primary/90 text-primary-foreground"
           >
             <ShoppingCart className="w-4 h-4 mr-1" />

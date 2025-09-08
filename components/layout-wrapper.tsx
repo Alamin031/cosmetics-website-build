@@ -7,6 +7,7 @@ import { Footer } from "@/components/footer"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
 import { ErrorBoundary } from "@/components/error-boundary"
 import { Toaster } from "@/components/ui/toaster"
+import { CartDrawer } from "@/components/cart-drawer"
 
 interface LayoutWrapperProps {
   children: ReactNode
@@ -26,6 +27,7 @@ export function LayoutWrapper({ children }: LayoutWrapperProps) {
 
         <WhatsAppFloat />
         <Toaster />
+        <CartDrawer />
       </div>
     </ErrorBoundary>
   )

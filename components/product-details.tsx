@@ -6,6 +6,8 @@ import { ShoppingCart, Heart, Share2, MessageCircle, Star, Minus, Plus } from "l
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { logWhatsappEvent, type Product } from "@/lib/api"
+import { useCartStore } from "@/lib/stores/cart-store"
+import { useToast } from "@/hooks/use-toast"
 
 interface ProductDetailsProps {
   product: Product
@@ -15,6 +17,16 @@ export function ProductDetails({ product }: ProductDetailsProps) {
   const [selectedImage, setSelectedImage] = useState(0)
   const [quantity, setQuantity] = useState(1)
   const [isLiked, setIsLiked] = useState(false)
+  const { addItem } = useCartStore()
+  const { toast } = useToast()
+
+  const handleAddToCart = () => {
+    addItem(product.id, product.price, quantity)
+    toast({
+      title: "Added to cart",
+      description: `${quantity} x ${product.title} added to your cart.`,
+    })
+  }
 
   const handleWhatsAppClick = async () => {
     try {
@@ -151,6 +163,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
             <Button
               size="lg"
               disabled={!product.inStock}
+              onClick={handleAddToCart}
               className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               <ShoppingCart className="w-5 h-5 mr-2" />
