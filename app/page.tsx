@@ -3,6 +3,7 @@ import { HeroSection } from "@/components/hero-section"
 import { FeaturedCategories } from "@/components/featured-categories"
 import { CustomerReviews } from "@/components/customer-reviews"
 import { SEOHead } from "@/components/seo-head"
+import { HomeCategorySections } from "@/components/home-category-sections"
 
 export default function HomePage() {
   return (
@@ -31,6 +32,10 @@ export default function HomePage() {
 
       <Suspense fallback={<div className="h-64 bg-muted animate-pulse" />}>
         <FeaturedCategories />
+      </Suspense>
+
+      <Suspense fallback={<div className="h-80 bg-muted animate-pulse" />}>
+        <HomeCategorySections />
       </Suspense>
 
       <Suspense fallback={<div className="h-80 bg-muted animate-pulse" />}>
