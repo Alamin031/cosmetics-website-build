@@ -1,8 +1,5 @@
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { WhatsAppFloat } from "@/components/whatsapp-float"
 import { CategoryHeader } from "@/components/category-header"
 import { ProductGrid } from "@/components/product-grid"
 import { ProductFilters } from "@/components/product-filters"
@@ -55,7 +52,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
         />
 
         <div className="min-h-screen bg-background">
-          <Navbar />
+          
 
           <main className="container mx-auto px-4 py-8">
             <CategoryHeader category={category} />
@@ -77,8 +74,8 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
             </div>
           </main>
 
-          <Footer />
-          <WhatsAppFloat />
+          
+          
         </div>
       </>
     )

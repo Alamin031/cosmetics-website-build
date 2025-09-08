@@ -1,8 +1,5 @@
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { WhatsAppFloat } from "@/components/whatsapp-float"
 import { ProductDetails } from "@/components/product-details"
 import { ProductReviews } from "@/components/product-reviews"
 import { RelatedProducts } from "@/components/related-products"
@@ -32,7 +29,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <ProductSEO product={product} />
 
         <div className="min-h-screen bg-background">
-          <Navbar />
+          
 
           <main className="container mx-auto px-4 py-8">
             <Suspense fallback={<div className="h-96 bg-muted animate-pulse rounded-lg" />}>
@@ -54,8 +51,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
             )}
           </main>
 
-          <Footer />
-          <WhatsAppFloat />
+          
+          
         </div>
       </>
     )

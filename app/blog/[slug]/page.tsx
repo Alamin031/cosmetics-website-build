@@ -1,8 +1,5 @@
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { WhatsAppFloat } from "@/components/whatsapp-float"
 import { BlogPost } from "@/components/blog-post"
 import { RelatedBlogPosts } from "@/components/related-blog-posts"
 import { BlogSEO } from "@/components/seo-head"
@@ -26,7 +23,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <BlogSEO post={post} />
 
         <div className="min-h-screen bg-background">
-          <Navbar />
+          
 
           <main>
             <Suspense fallback={<div className="h-96 bg-muted animate-pulse" />}>
@@ -42,8 +39,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             )}
           </main>
 
-          <Footer />
-          <WhatsAppFloat />
+          
+          
         </div>
       </>
     )

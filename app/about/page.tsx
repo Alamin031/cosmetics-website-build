@@ -1,6 +1,3 @@
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { WhatsAppFloat } from "@/components/whatsapp-float"
 import { AboutHero } from "@/components/about-hero"
 import { AboutStory } from "@/components/about-story"
 import { AboutTeam } from "@/components/about-team"
@@ -29,7 +26,7 @@ export default function AboutPage() {
       />
 
       <div className="min-h-screen bg-background">
-        <Navbar />
+        
 
         <main>
           <AboutHero />
@@ -38,8 +35,8 @@ export default function AboutPage() {
           <AboutTeam />
         </main>
 
-        <Footer />
-        <WhatsAppFloat />
+        
+        
       </div>
     </>
   )

@@ -1,6 +1,3 @@
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { WhatsAppFloat } from "@/components/whatsapp-float"
 import { ContactHero } from "@/components/contact-hero"
 import { ContactForm } from "@/components/contact-form"
 import { ContactInfo } from "@/components/contact-info"
@@ -28,7 +25,7 @@ export default function ContactPage() {
       />
 
       <div className="min-h-screen bg-background">
-        <Navbar />
+        
 
         <main>
           <ContactHero />
@@ -41,8 +38,8 @@ export default function ContactPage() {
           </div>
         </main>
 
-        <Footer />
-        <WhatsAppFloat />
+        
+        
       </div>
     </>
   )

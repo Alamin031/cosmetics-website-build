@@ -1,7 +1,4 @@
 import { Suspense } from "react"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { WhatsAppFloat } from "@/components/whatsapp-float"
 import { BlogHero } from "@/components/blog-hero"
 import { BlogGrid } from "@/components/blog-grid"
 import { BlogCategories } from "@/components/blog-categories"
@@ -50,7 +47,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
         />
 
         <div className="min-h-screen bg-background">
-          <Navbar />
+          
 
           <main>
             <BlogHero />
@@ -74,8 +71,8 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
             </div>
           </main>
 
-          <Footer />
-          <WhatsAppFloat />
+          
+          
         </div>
       </>
     )
@@ -83,14 +80,14 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     console.error("Failed to load blog posts:", error)
     return (
       <div className="min-h-screen bg-background">
-        <Navbar />
+        
         <main className="container mx-auto px-4 py-12">
           <div className="text-center">
             <h1 className="font-serif font-bold text-3xl text-foreground mb-4">Blog Unavailable</h1>
             <p className="text-muted-foreground">Sorry, we're having trouble loading the blog posts right now.</p>
           </div>
         </main>
-        <Footer />
+        
       </div>
     )
   }
