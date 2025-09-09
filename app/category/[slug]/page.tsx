@@ -1,30 +1,32 @@
 import { Suspense } from "react"
+import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { CategoryHeader } from "@/components/category-header"
 import { ProductGrid } from "@/components/product-grid"
 import { ProductFilters } from "@/components/product-filters"
-import { SEOHead } from "@/components/seo-head"
 import { getCategory, getProducts } from "@/lib/api"
 
 interface CategoryPageProps {
-  params: {
+  params: Promise<{
     slug: string
-  }
-  searchParams: {
+  }>
+  searchParams: Promise<{
     sort?: string
     minPrice?: string
     maxPrice?: string
     page?: string
-  }
+  }>
 }
 
 export default async function CategoryPage({ params, searchParams }: CategoryPageProps) {
   try {
+    const { slug } = await params
+    const sp = await searchParams
     const [categoryResponse, productsResponse] = await Promise.all([
-      getCategory(params.slug),
+      getCategory(slug),
       getProducts({
-        category: params.slug,
-        page: searchParams.page ? Number.parseInt(searchParams.page) : 1,
+        category: slug,
+        page: sp.page ? Number.parseInt(sp.page) : 1,
       }),
     ])
 
@@ -33,24 +35,6 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
 
     return (
       <>
-        <SEOHead
-          title={`${category.name} - Orbit25 Cosmetics`}
-          description={`Shop our ${category.name.toLowerCase()} collection. ${category.description}`}
-          keywords={["cosmetics", "skincare", category.name.toLowerCase()]}
-          openGraph={{
-            title: `${category.name} Products`,
-            description: category.description,
-            images: [
-              {
-                url: category.image,
-                width: 1200,
-                height: 630,
-                alt: category.name,
-              },
-            ],
-          }}
-        />
-
         <div className="min-h-screen bg-background">
           
 
@@ -82,5 +66,26 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   } catch (error) {
     console.error("Failed to load category:", error)
     notFound()
+  }
+}
+
+export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
+  try {
+  const { slug } = await params
+  const categoryResponse = await getCategory(slug)
+    const category = categoryResponse.data
+    return {
+      title: `${category.name} - Orbit25 Cosmetics`,
+      description: `Shop our ${category.name.toLowerCase()} collection. ${category.description}`,
+      openGraph: {
+        title: `${category.name} Products`,
+        description: category.description,
+        images: [{ url: category.image, width: 1200, height: 630, alt: category.name }],
+      },
+  alternates: { canonical: `/category/${category.slug}` },
+      keywords: ["cosmetics", "skincare", category.name.toLowerCase()],
+    }
+  } catch {
+    return { title: "Category" }
   }
 }

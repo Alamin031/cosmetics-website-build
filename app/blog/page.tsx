@@ -1,9 +1,30 @@
 import { Suspense } from "react"
+import type { Metadata } from "next"
 import { BlogHero } from "@/components/blog-hero"
 import { BlogGrid } from "@/components/blog-grid"
 import { BlogCategories } from "@/components/blog-categories"
-import { SEOHead } from "@/components/seo-head"
 import { getBlogPosts } from "@/lib/api"
+export const metadata: Metadata = {
+  title: "Skincare Blog - Expert Tips & Advice | Orbit25 Cosmetics",
+  description:
+    "Discover expert skincare tips, product guides, and beauty advice from our dermatology experts. Learn about acne treatment, anti-aging, and more.",
+  openGraph: {
+    title: "Skincare Blog - Expert Tips & Advice",
+    description: "Expert skincare tips and beauty advice from Orbit25",
+    images: [
+      { url: "/blog-hero-skincare-tips.jpg", width: 1200, height: 630, alt: "Skincare Blog" },
+    ],
+    type: "website",
+  },
+  keywords: [
+    "skincare blog",
+    "beauty tips",
+    "acne treatment",
+    "anti-aging",
+    "skincare routine",
+    "cosmetics advice",
+  ],
+}
 
 interface BlogPageProps {
   searchParams: {
@@ -21,31 +42,6 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
 
     return (
       <>
-        <SEOHead
-          title="Skincare Blog - Expert Tips & Advice | Orbit25 Cosmetics"
-          description="Discover expert skincare tips, product guides, and beauty advice from our dermatology experts. Learn about acne treatment, anti-aging, and more."
-          keywords={[
-            "skincare blog",
-            "beauty tips",
-            "acne treatment",
-            "anti-aging",
-            "skincare routine",
-            "cosmetics advice",
-          ]}
-          openGraph={{
-            title: "Skincare Blog - Expert Tips & Advice",
-            description: "Expert skincare tips and beauty advice from Orbit25",
-            images: [
-              {
-                url: "/blog-hero-skincare-tips.jpg",
-                width: 1200,
-                height: 630,
-                alt: "Skincare Blog",
-              },
-            ],
-          }}
-        />
-
         <div className="min-h-screen bg-background">
           
 

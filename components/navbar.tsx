@@ -35,6 +35,12 @@ export function Navbar() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             <div className="flex items-center space-x-6">
+              <Link href="/products" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+                Products
+              </Link>
+              <Link href="/category" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+                Categories
+              </Link>
               {categories.map((category) => (
                 <Link
                   key={category.slug}
@@ -103,6 +109,20 @@ export function Navbar() {
               </div>
 
               {/* Mobile Navigation Links */}
+              <Link
+                href="/products"
+                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors py-2"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Products
+              </Link>
+              <Link
+                href="/category"
+                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors py-2"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Categories
+              </Link>
               {categories.map((category) => (
                 <Link
                   key={category.slug}

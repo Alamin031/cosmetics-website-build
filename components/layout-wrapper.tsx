@@ -26,8 +26,7 @@ export function LayoutWrapper({ children }: LayoutWrapperProps) {
         <Footer />
 
   <WhatsAppFloat />
-  {/* Temporarily disabled Toaster while debugging invalid hook call */}
-  {/* <Toaster /> */}
+  <Toaster />
   <CartDrawer />
       </div>
     </ErrorBoundary>
