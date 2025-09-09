@@ -37,8 +37,8 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   const page = searchParams.page ? Number.parseInt(searchParams.page) : 1
 
   try {
-    const response = await getBlogPosts({ page, limit: 12 })
-    const posts = response.data
+  const response = await getBlogPosts({ page, limit: 12 })
+  const posts = Array.isArray(response.data) ? response.data : []
 
     return (
       <>

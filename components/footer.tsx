@@ -109,6 +109,11 @@ export function Footer() {
                   Returns
                 </Link>
               </li>
+              <li>
+                <Link href="/project-document" className="text-muted-foreground hover:text-primary transition-colors">
+                  Project Document
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -131,13 +136,16 @@ export function Footer() {
 
         <div className="border-t border-border mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-sm text-muted-foreground">© {currentYear} Orbit25 Cosmetics. All rights reserved.</p>
-          <div className="flex space-x-6 mt-4 md:mt-0">
+          <div className="flex items-center space-x-6 mt-4 md:mt-0">
             <Link href="/privacy" className="text-sm text-muted-foreground hover:text-primary transition-colors">
               Privacy Policy
             </Link>
             <Link href="/terms" className="text-sm text-muted-foreground hover:text-primary transition-colors">
               Terms of Service
             </Link>
+            <Button size="sm" variant="secondary" asChild>
+              <Link href="/project-document">Project Document</Link>
+            </Button>
           </div>
         </div>
       </div>

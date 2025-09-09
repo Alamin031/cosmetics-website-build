@@ -17,8 +17,9 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
   useEffect(() => {
     async function fetchReviews() {
       try {
-        const response = await getProductReviews(productId)
-        setReviews(response.data)
+  const response = await getProductReviews(productId)
+  // Normalize to an array in case API returns null/undefined
+  setReviews(Array.isArray(response.data) ? response.data : [])
       } catch (error) {
         console.error("Failed to fetch reviews:", error)
         // Fallback reviews

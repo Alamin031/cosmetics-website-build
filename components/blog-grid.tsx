@@ -9,7 +9,7 @@ interface BlogGridProps {
 }
 
 export function BlogGrid({ posts }: BlogGridProps) {
-  if (posts.length === 0) {
+  if (!Array.isArray(posts) || posts.length === 0) {
     return (
       <div className="text-center py-12">
         <h3 className="font-medium text-lg text-foreground mb-2">No posts found</h3>

@@ -330,6 +330,42 @@ const MOCK_DATA = {
       featured: true,
     },
   ],
+  blog: [
+    {
+      id: "b1",
+      title: "Top Acne Treatment Strategies That Actually Work",
+      slug: "top-acne-treatment-strategies",
+      excerpt:
+        "Struggling with acne? Discover dermatologist-approved treatments, routines, and ingredients that deliver clear results.",
+      content:
+        "<p>Acne can be managed effectively with a consistent routine and the right actives like salicylic acid and niacinamide...</p>",
+      featuredImage: "/blog-hero-skincare-tips.jpg",
+      publishedAt: "2024-01-05T09:00:00Z",
+      seo: { title: "Acne Treatment Strategies", description: "Derm-approved tips", keywords: ["acne", "treatment"] },
+    },
+    {
+      id: "b2",
+      title: "How to Fade Dark Spots: A Complete Guide",
+      slug: "fade-dark-spots-guide",
+      excerpt:
+        "Uneven tone and hyperpigmentation are common. Learn what works—from vitamin C to kojic acid and sunscreen.",
+      content: "<p>Dark spots respond well to antioxidants, exfoliants, and diligent SPF usage...</p>",
+      featuredImage: "/dark-spot-corrector-serum.jpg",
+      publishedAt: "2024-01-12T10:30:00Z",
+      seo: { title: "Fade Dark Spots", description: "Complete guide", keywords: ["dark spots", "vitamin c"] },
+    },
+    {
+      id: "b3",
+      title: "Beginner’s Anti‑Aging Routine: Start Here",
+      slug: "beginners-anti-aging-routine",
+      excerpt:
+        "Confused by retinoids and peptides? Here’s a simple, effective routine to support youthful skin.",
+      content: "<p>Start with gentle cleansers, moisturizers, and nightly retinoids as tolerated...</p>",
+      featuredImage: "/anti-aging-serum.jpg",
+      publishedAt: "2024-01-20T12:15:00Z",
+      seo: { title: "Anti‑Aging Routine", description: "Beginner guide", keywords: ["anti-aging", "retinoid"] },
+    },
+  ],
 }
 
 async function apiRequest<T>(endpoint: string, options?: RequestInit): Promise<ApiResponse<T>> {
@@ -400,7 +436,15 @@ function getMockData<T>(endpoint: string): ApiResponse<T> {
   }
 
   if (endpoint.startsWith("/products/")) {
-    const slug = endpoint.split("/products/")[1]
+    const rest = endpoint.split("/products/")[1]
+    // Product reviews: /products/{id}/reviews
+    if (rest && rest.includes("/reviews")) {
+      const productId = rest.split("/")[0]
+      const reviews = MOCK_DATA.reviews.filter((r) => r.productId === productId)
+      return { data: reviews as T, success: true }
+    }
+    // Product by slug
+    const slug = rest
     const product = MOCK_DATA.products.find((p) => p.slug === slug)
     if (product) {
       return { data: product as T, success: true }
@@ -417,6 +461,18 @@ function getMockData<T>(endpoint: string): ApiResponse<T> {
 
   if (endpoint.includes("/crm/") || endpoint.includes("/newsletter/") || endpoint.includes("/cart/")) {
     return { data: null as T, success: true, message: "Mock response - backend not available" }
+  }
+
+  // Blog list and detail mock handlers
+  if (endpoint === "/blog" || endpoint.startsWith("/blog?")) {
+    return { data: MOCK_DATA.blog as T, success: true }
+  }
+  if (endpoint.startsWith("/blog/")) {
+    const slug = endpoint.split("/blog/")[1]
+    const post = MOCK_DATA.blog.find((p) => p.slug === slug)
+    if (post) {
+      return { data: post as T, success: true }
+    }
   }
 
   // Default fallback
