@@ -237,6 +237,14 @@ const MOCK_DATA = {
       productCount: 12,
     },
     {
+      id: "0",
+      name: "Featured",
+      slug: "featured",
+      description: "Editor’s picks and customer favorites",
+      image: "/elegant-cosmetics-hero-with-skincare-products.jpg",
+      productCount: 3,
+    },
+    {
       id: "2",
       name: "Dark Spot Correction",
       slug: "dark-spots",
@@ -432,7 +440,27 @@ function getMockData<T>(endpoint: string): ApiResponse<T> {
   }
 
   if (endpoint === "/products" || endpoint.includes("/products?")) {
-    return { data: MOCK_DATA.products as T, success: true }
+    let items = [...MOCK_DATA.products]
+    const query = endpoint.includes("?") ? endpoint.split("?")[1] : ""
+    const sp = new URLSearchParams(query)
+    const category = sp.get("category")
+    const featured = sp.get("featured") === "true"
+    const limit = sp.get("limit") ? Number(sp.get("limit")) : undefined
+
+    if (category) {
+      if (category === "featured") {
+        items = items.filter((p) => p.featured)
+      } else {
+        items = items.filter((p) => p.category === category)
+      }
+    }
+    if (featured) {
+      items = items.filter((p) => p.featured)
+    }
+    if (limit && limit > 0) {
+      items = items.slice(0, limit)
+    }
+    return { data: items as T, success: true }
   }
 
   if (endpoint.startsWith("/products/")) {

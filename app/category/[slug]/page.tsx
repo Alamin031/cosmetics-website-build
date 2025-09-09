@@ -30,7 +30,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
       }),
     ])
 
-    const category = categoryResponse.data
+  const category = categoryResponse.data ?? null
     const products = productsResponse.data
 
     return (
