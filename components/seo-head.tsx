@@ -1,5 +1,3 @@
-"use client"
-
 import { NextSeo, ProductJsonLd, ArticleJsonLd, BreadcrumbJsonLd, OrganizationJsonLd } from "next-seo"
 
 interface SEOHeadProps {
