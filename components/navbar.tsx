@@ -109,20 +109,20 @@ export function Navbar() {
               </div>
 
               {/* Mobile Navigation Links */}
-              <Link
+              {/* <Link
                 href="/products"
                 className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors py-2"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Products
-              </Link>
-              <Link
+              </Link> */}
+              {/* <Link
                 href="/category"
                 className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors py-2"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Categories
-              </Link>
+              </Link> */}
               {categories.map((category) => (
                 <Link
                   key={category.slug}
@@ -133,13 +133,13 @@ export function Navbar() {
                   {category.name}
                 </Link>
               ))}
-              <Link
+              {/* <Link
                 href="/blog"
                 className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors py-2"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Blog
-              </Link>
+              </Link> */}
             </div>
           </div>
         )}
