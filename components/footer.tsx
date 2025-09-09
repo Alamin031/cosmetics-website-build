@@ -94,11 +94,11 @@ export function Footer() {
                   Contact
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <Link href="/blog" className="text-muted-foreground hover:text-primary transition-colors">
                   Blog
                 </Link>
-              </li>
+              </li> */}
               <li>
                 <Link href="/shipping" className="text-muted-foreground hover:text-primary transition-colors">
                   Shipping Info
